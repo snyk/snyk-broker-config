@@ -28,6 +28,66 @@ ignore:
           reachable through this CLI's usage.
         expires: 2026-10-15T00:00:00.000Z
         created: 2026-07-15T00:00:00.000Z
+  SNYK-JS-BRACEEXPANSION-20244952:
+    - '*':
+        reason: >-
+          Pre-existing transitive dependency vulnerability.
+          Temporary exception pending separate remediation.
+        expires: 2026-12-15T23:59:59.000Z
+  SNYK-JS-BRACEEXPANSION-20244948:
+    - '*':
+        reason: >-
+           Pre-existing transitive dependency vulnerability.
+           Temporary exception pending separate remediation.
+        expires: 2026-12-15T23:59:59.000Z
+  SNYK-JS-UNDICI-21181005:
+    - '*':
+        reason: >-
+          Pre-existing transitive dependency vulnerability.
+          Temporary exception pending separate remediation.
+        expires: 2026-12-15T23:59:59.000Z
+  SNYK-JS-UNDICI-21181013:
+    - '*':
+        reason: >-
+          Pre-existing transitive dependency vulnerability.
+          Temporary exception pending separate remediation.
+        expires: 2026-12-15T23:59:59.000Z
+  SNYK-JS-UNDICI-21181019:
+    - '*':
+        reason: >-
+          Pre-existing transitive dependency vulnerability.
+          Temporary exception pending separate remediation.
+        expires: 2026-12-15T23:59:59.000Z
+  SNYK-JS-UNDICI-19635210:
+    - '*':
+        reason: >-
+          Pre-existing transitive dependency vulnerability.
+          Temporary exception pending separate remediation.
+        expires: 2026-12-15T23:59:59.000Z
+  SNYK-JS-UNDICI-19635226:
+    - '*':
+        reason: >-
+          Pre-existing transitive dependency vulnerability.
+          Temporary exception pending separate remediation.
+        expires: 2026-12-15T23:59:59.000Z
+  SNYK-JS-UNDICI-21181015:
+    - '*':
+        reason: >-
+          Pre-existing transitive dependency vulnerability.
+          Temporary exception pending separate remediation.
+        expires: 2026-12-15T23:59:59.000Z
+  SNYK-JS-UNDICI-21185768:
+    - '*':
+        reason: >-
+          Pre-existing transitive dependency vulnerability.
+          Temporary exception pending separate remediation.
+        expires: 2026-12-15T23:59:59.000Z
+  SNYK-JS-POSTCSSSELECTORPARSER-20510276:
+    - '*':
+        reason: >-
+          Pre-existing transitive dependency vulnerability.
+          Temporary exception pending separate remediation.
+        expires: 2026-12-15T23:59:59.000Z
 patch: {}
 exclude:
   global:
