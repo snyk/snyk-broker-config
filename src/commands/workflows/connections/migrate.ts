@@ -37,10 +37,7 @@ export default class Workflows extends BaseCommand<typeof Workflows> {
         ),
       )
       const orgId = await validatedInput({message: 'Enter the OrgID you want to migrate.'}, ValidationType.UUID)
-      const integrationId = await promptForIntegrationId(
-        selectedConnection.type,
-        'Enter the ID of the existing Integration (profile) to migrate to this Connection.',
-      )
+      const integrationId = await promptForIntegrationId(selectedConnection.type)
       const integrationLabel = integrationId
         ? `integration ${integrationId} (type ${selectedConnection.type})`
         : `integration of type ${selectedConnection.type}`

@@ -133,10 +133,6 @@ export default class Setup extends BaseCommand<typeof Setup> {
     const integratedOrgs: string[] = []
     do {
       const orgId = await validatedInput({message: 'Enter the OrgID to integrate.'}, ValidationType.UUID)
-      // Bind this Connection to a specific existing integration (org_source /
-      // profile) by its Integration ID. This disambiguates when the Org already
-      // holds more than one integration of the same type, where resolving by
-      // type alone binds to (and overwrites) the wrong org_source.
       const integrationId = await promptForIntegrationId(connectionType)
       const integration = await createIntegrationForConnection(
         tenantId,

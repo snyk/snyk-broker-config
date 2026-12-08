@@ -1,6 +1,6 @@
 import {
-  isMissingRequiredIntegrationId,
   supportsMultipleProfiles,
+  validateOptionalIntegrationIdInput,
 } from '../../src/command-helpers/connections/multiple-profiles'
 import {expect} from 'chai'
 
@@ -45,21 +45,12 @@ describe('supportsMultipleProfiles', () => {
   })
 })
 
-describe('isMissingRequiredIntegrationId', () => {
-  const integrationId = '3a7c1ab9-8914-4f39-a8c0-5752af653a8a'
-
-  it('is true for a multiple-profile type with no, blank or non-UUID id', () => {
-    for (const missing of [undefined, null, '', '   ', 'not-a-uuid']) {
-      expect(isMissingRequiredIntegrationId('ecr', missing), JSON.stringify(missing)).to.be.true
-    }
-  })
-
-  it('is false for a multiple-profile type with a UUID, ignoring surrounding whitespace', () => {
-    expect(isMissingRequiredIntegrationId('ecr', integrationId)).to.be.false
-    expect(isMissingRequiredIntegrationId('ecr', ` ${integrationId} `)).to.be.false
-  })
-
-  it('is false for a single-profile type even with no id', () => {
-    expect(isMissingRequiredIntegrationId('github')).to.be.false
+describe('validateOptionalIntegrationIdInput', () => {
+  it('accepts blank input and trimmed UUIDs, but rejects malformed nonblank input', () => {
+    const integrationId = '3a7c1ab9-8914-4f39-a8c0-5752af653a8a'
+    expect(validateOptionalIntegrationIdInput('')).to.equal(true)
+    expect(validateOptionalIntegrationIdInput('   ')).to.equal(true)
+    expect(validateOptionalIntegrationIdInput(`  ${integrationId}  `)).to.equal(true)
+    expect(validateOptionalIntegrationIdInput('not-a-uuid')).to.equal('Please enter a valid UUID or leave blank.')
   })
 })

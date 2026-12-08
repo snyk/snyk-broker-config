@@ -7,7 +7,7 @@ import Migrate from '../../../src/commands/workflows/connections/migrate'
 import {sendScenario} from '../../test-utils/stdin-utils'
 
 describe('connections migrate workflow - integration id', () => {
-  const stdin = fstdin()
+  let stdin: ReturnType<typeof fstdin>
   const tenantId = '00000000-0000-0000-0000-0000000000aa'
   const installId = '00000000-0000-0000-0000-0000000000ab'
   const deploymentId = '00000000-0000-0000-0000-0000000000ac'
@@ -45,26 +45,28 @@ describe('connections migrate workflow - integration id', () => {
   }
 
   beforeEach(() => {
+    stdin = fstdin()
     process.env.SNYK_TOKEN = 'dummy'
   })
 
   afterEach(() => {
     nock.cleanAll()
+    stdin.restore()
+    delete process.env.SNYK_TOKEN
   })
 
-  it('requires and sends the integration id for a multiple-profile type, naming it in the confirm', async () => {
+  it('sends an explicit integration id, naming it in the confirm', async () => {
     const {captured, scope} = captureBody('ecr')
 
     const {stdout, stderr, error} = await captureOutput(
       async () => {
-        sendScenario(stdin, [orgId, '', integrationId, 'y'])
+        sendScenario(stdin, [orgId, `  ${integrationId}  `, 'y'])
         return newCommand('ecr').run()
       },
       {print: false},
     )
 
     expect(error).to.be.undefined
-    expect(stdout + stderr).to.contain('Please enter a valid UUID.')
     // Long prompts are wrapped to the terminal width; compare the flattened text.
     // eslint-disable-next-line no-control-regex
     const flattened = (stdout + stderr).replaceAll(/\u001B\[[\d;]*[A-Za-z]/g, '').replaceAll(/\s+/g, ' ')
@@ -72,6 +74,39 @@ describe('connections migrate workflow - integration id', () => {
     expect(captured.body).to.deep.equal({data: {type: 'ecr', integration_id: integrationId}})
     expect(stderr).to.contain('Connection Migrate Workflow completed.')
     scope.done()
+  })
+
+  it('accepts a blank integration id and omits it from the request', async () => {
+    const {captured, scope} = captureBody('ecr')
+
+    const {stdout, error} = await captureOutput(
+      async () => {
+        sendScenario(stdin, [orgId, '', 'y'])
+        return newCommand('ecr').run()
+      },
+      {print: false},
+    )
+
+    expect(error).to.be.undefined
+    expect(stdout).to.contain('may be reassigned from another connection')
+    expect(captured.body).to.deep.equal({data: {type: 'ecr'}})
+    scope.done()
+  })
+
+  it('makes no binding request after cancellation', async () => {
+    const scope = nock('https://api.snyk.io').post(apiPath).query(true).reply(201, {})
+
+    const {stderr, error} = await captureOutput(
+      async () => {
+        sendScenario(stdin, [orgId, integrationId, 'n'])
+        return newCommand('ecr').run()
+      },
+      {print: false},
+    )
+
+    expect(error).to.be.undefined
+    expect(stderr).to.contain('Cancelling Connection migration.')
+    expect(scope.isDone()).to.be.false
   })
 
   it('does not ask for an integration id for a single-profile type', async () => {

@@ -34,15 +34,20 @@ describe('integrations create command', () => {
     nock.cleanAll()
   })
 
-  it('rejects a multi-profile type without an integration ID and sends no request', async () => {
-    const scope = nock('https://api.snyk.io').post(apiPath).query(true).reply(201, {})
-    // Class is loaded before env vars are set, so the tenantId and installId args are expected
-    const cmd = new IntegrationsCreate([tenantId, installId, connectionId, orgId, '', 'ecr'], mockConfig)
-    const {error} = await captureOutput(async () => cmd.run(), {print: false})
-
-    expect(error?.message).to.contain('INTEGRATIONID')
-    expect(scope.isDone()).to.be.false
+  it('keeps the integration ID as a required positional argument', () => {
+    expect(IntegrationsCreate.args.integrationId.required).to.be.true
   })
+
+  for (const type of ['ecr', 'github']) {
+    it(`rejects a malformed integration ID for ${type} before sending a request`, async () => {
+      const scope = nock('https://api.snyk.io').post(apiPath).query(true).reply(201, {})
+      const cmd = new IntegrationsCreate([tenantId, installId, connectionId, orgId, 'not-a-uuid', type], mockConfig)
+      const {error} = await captureOutput(async () => cmd.run(), {print: false})
+
+      expect(error?.message).to.contain('Integration ID must be a valid UUID.')
+      expect(scope.isDone()).to.be.false
+    })
+  }
 
   it('sends the integration ID for a multi-profile type', async () => {
     let body: unknown
@@ -53,7 +58,7 @@ describe('integrations create command', () => {
       })
       .query(true)
       .reply(201, {data: {id: integrationId, org_id: orgId, type: 'broker_integration', integration_type: 'ecr'}})
-    const cmd = new IntegrationsCreate([tenantId, installId, connectionId, orgId, integrationId, 'ecr'], mockConfig)
+    const cmd = new IntegrationsCreate([tenantId, installId, connectionId, orgId, `  ${integrationId}  `, 'ecr'], mockConfig)
     const {error} = await captureOutput(async () => cmd.run(), {print: false})
 
     expect(error).to.be.undefined

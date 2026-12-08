@@ -161,7 +161,7 @@ describe('setup workflow', () => {
     integrationScope.done()
   })
 
-  it('does not accept a blank integration id for a connection type that supports multiple profiles', async () => {
+  it('accepts a blank integration id for a connection type that supports multiple profiles', async () => {
     let integrationRequestBody: unknown
     const integrationScope = nock('https://api.snyk.io')
       .post(
@@ -215,9 +215,7 @@ describe('setup workflow', () => {
           '\n',
           orgId3,
           '\n',
-          '\n', // blank Integration ID -> rejected, re-prompted
-          integrationId3,
-          '\n',
+          '\n', // blank Integration ID -> server resolves or creates
           'n',
           '\n',
           'n',
@@ -229,9 +227,9 @@ describe('setup workflow', () => {
     )
 
     expect(error).to.be.undefined
-    expect(stdout + stderr).to.contain('Please enter a valid UUID.')
+    expect(stdout).to.contain('may be reassigned from another connection')
     expect(integrationRequestBody).to.deep.equal({
-      data: {type: 'artifactory-cr', integration_id: integrationId3},
+      data: {type: 'artifactory-cr'},
     })
     integrationScope.done()
   })

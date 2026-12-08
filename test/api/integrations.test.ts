@@ -156,7 +156,7 @@ describe('createIntegrationForConnection - integration_id binding', () => {
       .query(true)
       .reply(201, okResponse)
 
-    await createIntegrationForConnection(tenantId, connectionId, 'ecr', orgId, integrationId)
+    await createIntegrationForConnection(tenantId, connectionId, 'ecr', orgId, `  ${integrationId}  `)
 
     expect(capturedBody).to.deep.equal({data: {type: 'ecr', integration_id: integrationId}})
   })
@@ -176,19 +176,19 @@ describe('createIntegrationForConnection - integration_id binding', () => {
     expect(capturedBody).to.deep.equal({data: {type: 'github'}})
   })
 
-  for (const missing of [undefined, '', 'not-a-uuid']) {
-    it(`refuses a multiple-profile type without a valid integration_id (${JSON.stringify(missing)}) and sends nothing`, async () => {
-      const scope = nock('https://api.snyk.io').post(apiPath).query(true).reply(201, okResponse)
+  it('omits integration_id for a multiple-profile type when none is provided', async () => {
+    let capturedBody: unknown
+    const scope = nock('https://api.snyk.io')
+      .post(apiPath, (body) => {
+        capturedBody = body
+        return true
+      })
+      .query(true)
+      .reply(201, okResponse)
 
-      let thrown: Error | undefined
-      try {
-        await createIntegrationForConnection(tenantId, connectionId, 'ecr', orgId, missing)
-      } catch (error) {
-        thrown = error as Error
-      }
+    await createIntegrationForConnection(tenantId, connectionId, 'ecr', orgId)
 
-      expect(thrown?.message).to.contain('Connection type "ecr" supports multiple profiles')
-      expect(scope.isDone()).to.be.false
-    })
-  }
+    expect(capturedBody).to.deep.equal({data: {type: 'ecr'}})
+    scope.done()
+  })
 })

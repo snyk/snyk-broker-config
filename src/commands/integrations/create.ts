@@ -10,7 +10,7 @@ import {
 import {printFormattedJSON} from '../../utils/display.js'
 import {createIntegrationForConnection} from '../../api/integrations.js'
 import {BaseCommand} from '../../base-command.js'
-import {isMissingRequiredIntegrationId} from '../../command-helpers/connections/multiple-profiles.js'
+import {isValidUUID} from '../../utils/validation.js'
 
 export default class Integrations extends BaseCommand<typeof Integrations> {
   static args = {
@@ -36,10 +36,9 @@ export default class Integrations extends BaseCommand<typeof Integrations> {
 
     const {tenantId} = getCommonIds(args)
 
-    if (isMissingRequiredIntegrationId(args.type, args.integrationId)) {
-      this.error(
-        `Connection type "${args.type}" supports multiple profiles, so a valid INTEGRATIONID (UUID) of an existing Integration (profile) is required. Create the profile in Snyk first, then pass its ID.`,
-      )
+    const integrationId = args.integrationId.trim()
+    if (!isValidUUID(integrationId)) {
+      this.error('Integration ID must be a valid UUID.')
     }
 
     const integration = await createIntegrationForConnection(
@@ -47,13 +46,13 @@ export default class Integrations extends BaseCommand<typeof Integrations> {
       args.connectionId,
       args.type,
       args.orgId,
-      args.integrationId ?? null,
+      integrationId,
     )
     const integrationResponse = integration
     this.logStatus(
       ux.colorize(
         'cyan',
-        `Creating Universal Broker Connections Integration for Connection ${args.connectionId} for Org ${args.orgId}, Integration ${args.integrationId}, Tenant ${tenantId},`,
+        `Creating Universal Broker Connections Integration for Connection ${args.connectionId} for Org ${args.orgId}, Integration ${integrationId}, Tenant ${tenantId},`,
       ),
     )
     this.log(printFormattedJSON(integrationResponse))
