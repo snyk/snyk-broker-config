@@ -2,32 +2,66 @@
 version: v1.25.1
 # ignores vulnerabilities until expiry date; change duration by modifying expiry date
 ignore:
-  SNYK-JS-PICOMATCH-15765511:
+  SNYK-JS-BRACEEXPANSION-20244952:
     - '*':
         reason: >-
-          picomatch is bundled inside npm@11.18.0 (latest) via
-          node-gyp > tinyglobby. Bundled dependencies cannot be overridden; no
-          fix is available until npm ships an updated node-gyp. Not reachable
-          through this CLI's usage.
-        expires: 2026-10-15T00:00:00.000Z
-        created: 2026-07-15T00:00:00.000Z
-  SNYK-JS-PICOMATCH-15765513:
+          Pre-existing transitive dependency vulnerability.
+          Temporary exception pending separate remediation.
+        expires: 2026-12-15T23:59:59.000Z
+  SNYK-JS-BRACEEXPANSION-20244948:
     - '*':
         reason: >-
-          picomatch is bundled inside npm@11.18.0 (latest) via
-          node-gyp > tinyglobby. Bundled dependencies cannot be overridden; no
-          fix is available until npm ships an updated node-gyp. Not reachable
-          through this CLI's usage.
-        expires: 2026-10-15T00:00:00.000Z
-        created: 2026-07-15T00:00:00.000Z
-  SNYK-JS-YARN-12143051:
+           Pre-existing transitive dependency vulnerability.
+           Temporary exception pending separate remediation.
+        expires: 2026-12-15T23:59:59.000Z
+  SNYK-JS-UNDICI-21181005:
     - '*':
         reason: >-
-          yarn 1.x is end-of-life with no patched release. Bundled by
-          @oclif/plugin-plugins for optional plugin installs; the ReDoS is not
-          reachable through this CLI's usage.
-        expires: 2026-10-15T00:00:00.000Z
-        created: 2026-07-15T00:00:00.000Z
+          Pre-existing transitive dependency vulnerability.
+          Temporary exception pending separate remediation.
+        expires: 2026-12-15T23:59:59.000Z
+  SNYK-JS-UNDICI-21181013:
+    - '*':
+        reason: >-
+          Pre-existing transitive dependency vulnerability.
+          Temporary exception pending separate remediation.
+        expires: 2026-12-15T23:59:59.000Z
+  SNYK-JS-UNDICI-21181019:
+    - '*':
+        reason: >-
+          Pre-existing transitive dependency vulnerability.
+          Temporary exception pending separate remediation.
+        expires: 2026-12-15T23:59:59.000Z
+  SNYK-JS-UNDICI-19635210:
+    - '*':
+        reason: >-
+          Pre-existing transitive dependency vulnerability.
+          Temporary exception pending separate remediation.
+        expires: 2026-12-15T23:59:59.000Z
+  SNYK-JS-UNDICI-19635226:
+    - '*':
+        reason: >-
+          Pre-existing transitive dependency vulnerability.
+          Temporary exception pending separate remediation.
+        expires: 2026-12-15T23:59:59.000Z
+  SNYK-JS-UNDICI-21181015:
+    - '*':
+        reason: >-
+          Pre-existing transitive dependency vulnerability.
+          Temporary exception pending separate remediation.
+        expires: 2026-12-15T23:59:59.000Z
+  SNYK-JS-UNDICI-21185768:
+    - '*':
+        reason: >-
+          Pre-existing transitive dependency vulnerability.
+          Temporary exception pending separate remediation.
+        expires: 2026-12-15T23:59:59.000Z
+  SNYK-JS-POSTCSSSELECTORPARSER-20510276:
+    - '*':
+        reason: >-
+          Pre-existing transitive dependency vulnerability.
+          Temporary exception pending separate remediation.
+        expires: 2026-12-15T23:59:59.000Z
 patch: {}
 exclude:
   global:

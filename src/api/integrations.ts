@@ -75,8 +75,9 @@ export const createIntegrationForConnection = async (
       type: type,
     },
   }
-  if (integrationId) {
-    body.data.integration_id = integrationId
+  const trimmedIntegrationId = integrationId?.trim()
+  if (trimmedIntegrationId) {
+    body.data.integration_id = trimmedIntegrationId
   }
   const req: HttpRequest = {
     url: `${config.API_HOSTNAME}/${apiPath}?version=${config.API_VERSION}`,

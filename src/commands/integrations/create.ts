@@ -10,6 +10,7 @@ import {
 import {printFormattedJSON} from '../../utils/display.js'
 import {createIntegrationForConnection} from '../../api/integrations.js'
 import {BaseCommand} from '../../base-command.js'
+import {isValidUUID} from '../../utils/validation.js'
 
 export default class Integrations extends BaseCommand<typeof Integrations> {
   static args = {
@@ -35,18 +36,23 @@ export default class Integrations extends BaseCommand<typeof Integrations> {
 
     const {tenantId} = getCommonIds(args)
 
+    const integrationId = args.integrationId.trim()
+    if (!isValidUUID(integrationId)) {
+      this.error('Integration ID must be a valid UUID.')
+    }
+
     const integration = await createIntegrationForConnection(
       tenantId,
       args.connectionId,
       args.type,
       args.orgId,
-      args.integrationId ?? null,
+      integrationId,
     )
     const integrationResponse = integration
     this.logStatus(
       ux.colorize(
         'cyan',
-        `Creating Universal Broker Connections Integration for Connection ${args.connectionId} for Org ${args.orgId}, Integration ${args.integrationId}, Tenant ${tenantId},`,
+        `Creating Universal Broker Connections Integration for Connection ${args.connectionId} for Org ${args.orgId}, Integration ${integrationId}, Tenant ${tenantId},`,
       ),
     )
     this.log(printFormattedJSON(integrationResponse))
